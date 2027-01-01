@@ -2,55 +2,72 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080513" />
   <title>ColdWindsMIV — Indie Arcade Studio &amp; Bounce Buddies</title>
   <meta name="description" content="Official home of ColdWindsMIV — creators of Bounce Buddies. Join Android Closed Testing, watch dev vlogs, and follow studio updates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080513;
-      --bg-card: #120c26;
-      --bg-card-hover: #181033;
-      --border: #2a1f52;
-      --text: #f0ebff;
-      --muted: #a69cc9;
+      --bg: #070412;
+      --surface: #110b24;
+      --surface-2: #171030;
+      --border: rgba(139, 114, 255, 0.22);
+      --border-strong: rgba(0, 245, 212, 0.4);
+      --text: #f3efff;
+      --muted: #aba2cc;
       --cyan: #00f5d4;
       --pink: #ff2e97;
       --gold: #ffe600;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.12), transparent 38%),
-        radial-gradient(circle at 82% 18%, rgba(255, 46, 151, 0.13), transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: auto, auto, 44px 44px, 44px 44px;
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    a { color: var(--cyan); text-decoration: none; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(0, 245, 212, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 35% at 85% 22%, rgba(255, 46, 151, 0.12), transparent 65%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
     a:hover { text-decoration: underline; }
 
     .container {
-      max-width: 960px;
+      width: 100%;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0 22px;
+      padding: 0 20px;
     }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(8, 5, 19, 0.85);
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 4, 18, 0.86);
       border-bottom: 1px solid var(--border);
     }
 
@@ -58,37 +75,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      gap: 12px;
+      height: 60px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.08em;
+      gap: 9px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
       color: #fff;
       text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
+    .brand:hover { text-decoration: none; }
+
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan);
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 22px;
-      font-size: 0.92rem;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
     .nav-links a {
       color: var(--muted);
+      white-space: nowrap;
+      padding: 6px 2px;
       transition: color 0.15s ease;
     }
 
@@ -99,41 +126,44 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 48px;
+      padding: 64px 0 42px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
+      gap: 32px;
       align-items: center;
     }
 
     .eyebrow {
-      font-size: 0.78rem;
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--cyan);
       margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
-      line-height: 1.1;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      color: #fff;
     }
 
     .gradient-text {
-      background: linear-gradient(95deg, var(--cyan), #7c5cff 52%, var(--pink));
+      background: linear-gradient(95deg, var(--cyan) 0%, #8066ff 52%, var(--pink) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 52ch;
-      margin-bottom: 26px;
+      font-size: 1.02rem;
+      max-width: 50ch;
+      margin-bottom: 24px;
     }
 
     .actions {
@@ -142,79 +172,82 @@
       gap: 12px;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      min-height: 46px;
       padding: 12px 20px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.94rem;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn:hover {
-      text-decoration: none;
-      transform: translateY(-2px);
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--cyan), #00b8ff);
-      color: #06131c;
-      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.25);
+      color: #05131c;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.24);
     }
 
     .btn-pink {
-      background: linear-gradient(135deg, var(--pink), #ff6b35);
+      background: linear-gradient(135deg, var(--pink), #ff5c5c);
       color: #fff;
-      box-shadow: 0 8px 24px rgba(255, 46, 151, 0.28);
+      box-shadow: 0 8px 24px rgba(255, 46, 151, 0.26);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #ffaa00);
-      color: #161002;
+      background: linear-gradient(135deg, var(--gold), #ffae00);
+      color: #171102;
       box-shadow: 0 8px 22px rgba(255, 230, 0, 0.22);
     }
 
     .btn-secondary {
-      background: var(--bg-card);
+      background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     .btn-secondary:hover {
       border-color: var(--cyan);
     }
 
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      border-radius: 8px;
-    }
-
     .hero-emblem {
       display: flex;
       justify-content: center;
+      align-items: center;
     }
 
     .emblem-frame {
-      width: 220px;
-      height: 220px;
-      border-radius: 28px;
-      background: radial-gradient(circle at 30% 25%, #231454, #0d0721 75%);
+      width: 210px;
+      height: 210px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 30% 20%, #26165c, #0c0720 75%);
       border: 1px solid rgba(0, 245, 212, 0.35);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 245, 212, 0.12);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 245, 212, 0.14);
       display: grid;
       place-items: center;
+      position: relative;
+    }
+
+    .emblem-frame svg {
+      width: 68%;
+      height: 68%;
     }
 
     /* Sections */
     section {
-      padding: 38px 0;
+      padding: 30px 0;
     }
 
     .section-head {
@@ -222,29 +255,31 @@
       align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 6px 14px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
 
     h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #fff;
     }
 
     .section-sub {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     /* Game Showcase Card */
     .game-card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
+      border-radius: 20px;
+      padding: 26px;
       position: relative;
       overflow: hidden;
     }
@@ -257,183 +292,218 @@
       background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
     }
 
-    .game-top {
+    .game-header {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .game-title {
-      font-size: 1.5rem;
-      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
       color: #fff;
-    }
-
-    .closed-test-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+      line-height: 1.15;
     }
 
     .status {
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--gold);
       background: rgba(255, 230, 0, 0.1);
       border: 1px solid rgba(255, 230, 0, 0.3);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
     }
 
-    .game-card > p {
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .game-desc {
       color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 18px;
+    }
+
+    /* Closed Testing CTA Box */
+    .closed-test-box {
+      background: rgba(255, 230, 0, 0.06);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      border-radius: 14px;
+      padding: 16px 18px;
       margin-bottom: 20px;
     }
 
-    /* Inline Closed Testing Signup Box */
+    .closed-test-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .closed-test-copy strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .closed-test-copy span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: block;
+    }
+
     .signup-drawer {
       display: none;
-      background: rgba(255, 230, 0, 0.06);
-      border: 1px solid rgba(255, 230, 0, 0.35);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 22px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 230, 0, 0.2);
     }
 
     .signup-drawer.open {
       display: block;
     }
 
-    .signup-drawer h3 {
-      font-size: 1.02rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .signup-drawer p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
     .inline-form {
       display: flex;
-      flex-wrap: wrap;
       gap: 10px;
+      align-items: stretch;
     }
 
     .input {
-      flex: 1 1 240px;
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 46px;
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: #0a0618;
+      background: #090517;
       color: #fff;
-      font-size: 0.94rem;
+      font-size: 16px; /* Prevents automatic zoom on mobile */
       font-family: inherit;
       outline: none;
     }
 
+    .input::placeholder {
+      color: #7c72a3;
+    }
+
     .input:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.15);
+      box-shadow: 0 0 0 3px rgba(0, 245, 212, 0.16);
     }
 
     .form-feedback {
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--cyan);
-      min-height: 1.2em;
+      overflow-wrap: anywhere;
+    }
+
+    .form-feedback:empty {
+      display: none;
     }
 
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .feature {
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 13px 15px;
     }
 
     .feature strong {
       display: block;
       color: #fff;
-      margin-bottom: 2px;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
     }
 
     .feature span {
       color: var(--muted);
-      font-size: 0.83rem;
+      font-size: 0.84rem;
+      display: block;
+      line-height: 1.45;
     }
 
     .legal-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 10px 18px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
     }
 
     /* Newsletter Banner */
     .newsletter-card {
-      background: linear-gradient(135deg, rgba(255, 46, 151, 0.12), rgba(0, 245, 212, 0.09));
-      border: 1px solid rgba(255, 46, 151, 0.35);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
+      background: linear-gradient(135deg, rgba(255, 46, 151, 0.13), rgba(0, 245, 212, 0.09));
+      border: 1px solid rgba(255, 46, 151, 0.34);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
 
     .newsletter-card h3 {
-      font-size: 1.15rem;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.18rem;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .newsletter-card p {
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       margin-bottom: 14px;
     }
 
     /* Dev Vlogs / Blog */
     .blog-list {
       display: grid;
-      gap: 18px;
+      gap: 16px;
     }
 
     .post {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 22px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .post:hover {
-      border-color: rgba(0, 245, 212, 0.45);
-      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      background: var(--surface-2);
     }
 
     .post-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--cyan);
       font-weight: 700;
       margin-bottom: 8px;
@@ -444,15 +514,17 @@
     }
 
     .post h3 {
-      font-size: 1.22rem;
-      font-weight: 800;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.25;
+      font-weight: 700;
       margin-bottom: 10px;
       color: #fff;
     }
 
     .post p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .post p + p {
@@ -482,54 +554,145 @@
     .support-box {
       background: linear-gradient(135deg, rgba(0, 245, 212, 0.08), rgba(255, 46, 151, 0.08));
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
     }
 
     .support-box h3 {
+      font-family: "Space Grotesk", sans-serif;
       font-size: 1.15rem;
       margin-bottom: 4px;
+      color: #fff;
     }
 
     .support-box p {
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.9rem;
     }
 
     footer {
-      margin-top: 48px;
-      padding: 28px 0 42px;
+      margin-top: 32px;
+      padding: 24px 0 38px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
     }
 
-    @media (max-width: 720px) {
+    /* ================= MOBILE POLISH ================= */
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav {
+        height: 56px;
+      }
+
+      .brand {
+        font-size: 0.92rem;
+        letter-spacing: 0.05em;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+
       .hero {
         grid-template-columns: 1fr;
-        padding: 46px 0 32px;
+        gap: 20px;
+        padding: 28px 0 22px;
+        text-align: center;
       }
+
       .hero-emblem {
         order: -1;
       }
+
       .emblem-frame {
-        width: 160px;
-        height: 160px;
+        width: 112px;
+        height: 112px;
+        border-radius: 24px;
+      }
+
+      .eyebrow {
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+        margin: 0 auto 20px;
+      }
+
+      .actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 22px 0;
+      }
+
+      .game-card,
+      .newsletter-card,
+      .post,
+      .support-box {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .closed-test-box {
+        padding: 15px;
+      }
+
+      .closed-test-top .btn {
+        width: 100%;
+      }
+
+      .inline-form {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .inline-form .btn,
+      .support-box .btn {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 0 32px;
       }
     }
   </style>
@@ -543,7 +706,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#games">Games</a>
-        <a href="#devblog">Dev Vlogs</a>
+        <a href="#devblog">Vlogs</a>
         <a href="#support">Support</a>
       </nav>
     </div>
@@ -555,7 +718,7 @@
       <div>
         <div class="eyebrow">Indie Mobile Game Studio</div>
         <h1>Fast, neon-charged <span class="gradient-text">arcade games</span> built for fun.</h1>
-        <p>Welcome to ColdWindsMIV. We craft snappy, skill-driven mobile arcade experiences — starting with our neon cyber-platformer, <strong>Bounce Buddies</strong>.</p>
+        <p>Welcome to ColdWindsMIV. We craft snappy, skill-driven mobile arcade games — starting with our neon cyber-platformer, <strong>Bounce Buddies</strong>.</p>
         <div class="actions">
           <button type="button" class="btn btn-gold" id="hero-test-btn">Join Closed Testing</button>
           <a class="btn btn-secondary" href="#devblog">Watch Dev Vlogs</a>
@@ -564,7 +727,7 @@
 
       <div class="hero-emblem" aria-hidden="true">
         <div class="emblem-frame">
-          <svg width="132" height="132" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="buddyGrad" x1="20" y1="16" x2="112" y2="116" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#00F5D4" />
@@ -572,17 +735,18 @@
                 <stop offset="1" stop-color="#FF2E97" />
               </linearGradient>
             </defs>
-            <circle cx="66" cy="68" r="44" fill="url(#buddyGrad)" />
-            <circle cx="66" cy="68" r="44" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" />
-            <rect x="38" y="49" width="24" height="14" rx="5" fill="#080513" />
-            <rect x="70" y="49" width="24" height="14" rx="5" fill="#080513" />
-            <rect x="61" y="53" width="10" height="5" fill="#080513" />
-            <rect x="43" y="53" width="9" height="4" rx="2" fill="#00F5D4" />
-            <rect x="75" y="53" width="9" height="4" rx="2" fill="#00F5D4" />
-            <path d="M51 79C55 86 77 86 81 79" stroke="#080513" stroke-width="5" stroke-linecap="round" />
-            <circle cx="22" cy="30" r="4" fill="#FFE600" />
-            <circle cx="111" cy="28" r="3" fill="#00F5D4" />
-            <circle cx="108" cy="105" r="4" fill="#FF2E97" />
+            <ellipse cx="66" cy="116" rx="28" ry="6" fill="#00F5D4" fill-opacity="0.22" />
+            <circle cx="66" cy="64" r="44" fill="url(#buddyGrad)" />
+            <circle cx="66" cy="64" r="44" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" />
+            <rect x="38" y="45" width="24" height="14" rx="5" fill="#080513" />
+            <rect x="70" y="45" width="24" height="14" rx="5" fill="#080513" />
+            <rect x="61" y="49" width="10" height="5" fill="#080513" />
+            <rect x="43" y="49" width="9" height="4" rx="2" fill="#00F5D4" />
+            <rect x="75" y="49" width="9" height="4" rx="2" fill="#00F5D4" />
+            <path d="M51 75C55 82 77 82 81 75" stroke="#080513" stroke-width="5" stroke-linecap="round" />
+            <circle cx="20" cy="26" r="4" fill="#FFE600" />
+            <circle cx="112" cy="24" r="3.5" fill="#00F5D4" />
+            <circle cx="110" cy="98" r="4" fill="#FF2E97" />
           </svg>
         </div>
       </div>
@@ -596,34 +760,39 @@
       </div>
 
       <div class="game-card">
-        <div class="game-top">
+        <div class="game-header">
           <div class="game-title">Bounce Buddies</div>
-          <div class="closed-test-bar">
-            <span class="status">Closed Testing &middot; Coming Soon</span>
-            <button type="button" class="btn btn-gold btn-sm" id="toggle-test-signup">Sign Up for Closed Testing</button>
+          <span class="status"><span class="status-dot" aria-hidden="true"></span>Closed Testing</span>
+        </div>
+
+        <p class="game-desc">
+          Leap across neon cyber-sectors, dodge moving hazards, smash through bosses, and climb as high as you can in Endless Mode. Unlock custom Buddy skins, glowing trails, upgrades, daily quests, and badges.
+        </p>
+
+        <!-- Closed Testing CTA + Drawer -->
+        <div class="closed-test-box">
+          <div class="closed-test-top">
+            <div class="closed-test-copy">
+              <strong>Want early access on Android?</strong>
+              <span>Join our Google Play Closed Testing group before launch.</span>
+            </div>
+            <button type="button" class="btn btn-gold" id="toggle-test-signup">Sign Up for Closed Testing</button>
+          </div>
+
+          <div class="signup-drawer" id="closed-test-drawer">
+            <form class="inline-form" id="closed-test-form">
+              <input
+                type="email"
+                class="input"
+                id="tester-email"
+                placeholder="Your Google Play Gmail..."
+                required
+              />
+              <button type="submit" class="btn btn-gold">Request Invite</button>
+            </form>
+            <div class="form-feedback" id="closed-test-feedback"></div>
           </div>
         </div>
-
-        <!-- Closed Testing Signup Box -->
-        <div class="signup-drawer" id="closed-test-drawer">
-          <h3>Join Bounce Buddies Android Closed Testing</h3>
-          <p>Enter the Gmail address linked to your Google Play Store account so we can add you to our tester list and send you the early-access download link.</p>
-          <form class="inline-form" id="closed-test-form">
-            <input
-              type="email"
-              class="input"
-              id="tester-email"
-              placeholder="your.play.account@gmail.com"
-              required
-            />
-            <button type="submit" class="btn btn-gold">Request Invite</button>
-          </form>
-          <div class="form-feedback" id="closed-test-feedback"></div>
-        </div>
-
-        <p>
-          Leap across neon cyber-sectors, dodge moving hazards, smash through bosses, and climb as high as you can in Endless Mode. Unlock custom Buddy skins, glowing trails, ship upgrades, daily quests, and badges.
-        </p>
 
         <div class="features">
           <div class="feature">
@@ -647,7 +816,7 @@
         <div class="legal-links">
           <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/privacy-policy.html">Privacy Policy</a>
           <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/terms.html">Terms &amp; Conditions</a>
-          <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/delete-account.html">Delete Account &amp; Data</a>
+          <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/delete-account.html">Delete Account</a>
         </div>
       </div>
     </section>
@@ -656,13 +825,13 @@
     <section id="devblog">
       <div class="section-head">
         <h2>Dev Vlogs &amp; Updates</h2>
-        <span class="section-sub">Videos, patch notes &amp; behind the scenes</span>
+        <span class="section-sub">Videos &amp; patch notes</span>
       </div>
 
       <!-- Newsletter Subscribe Card -->
       <div class="newsletter-card">
         <h3>Get Notified About New Dev Vlogs</h3>
-        <p>Subscribe to our newsletter to get an email whenever we post a new dev vlog, major Bounce Buddies update, or release date news. No spam — unsubscribe anytime.</p>
+        <p>Subscribe to get an email whenever we post a new dev vlog, major Bounce Buddies update, or release date news. No spam.</p>
         <form class="inline-form" id="newsletter-form">
           <input
             type="email"
@@ -684,8 +853,8 @@
     <section id="support">
       <div class="support-box">
         <div>
-          <h3>Feedback, Bug Reports &amp; Support</h3>
-          <p>Found a bug, have an idea for a new Buddy skin, or need help with your save? Drop us an email anytime.</p>
+          <h3>Feedback &amp; Support</h3>
+          <p>Found a bug, have an idea for a Buddy skin, or need save help? Email us anytime.</p>
         </div>
         <a class="btn btn-primary" href="mailto:coldwindsmiv@gmail.com">coldwindsmiv@gmail.com</a>
       </div>
@@ -708,14 +877,12 @@
     const SITE_CONFIG = {
       studioEmail: "coldwindsmiv@gmail.com",
 
-      // OPTIONAL: If you create a free Google Form or Google Group for closed testers,
-      // paste its link inside the quotes below (e.g. "https://forms.gle/xxxxx").
-      // Leave it empty "" to use the built-in email signup right on this page!
+      // OPTIONAL: Paste a Google Form / Google Group link for closed testers here.
+      // Leave empty "" to use the built-in email signup right on this page.
       closedTestingFormUrl: "",
 
-      // OPTIONAL: If you later connect a free newsletter service (like Buttondown,
-      // MailerLite, or a Formspree endpoint like "https://formspree.io/f/xxxxxxx"),
-      // paste it here. Leave empty "" to collect signups via your studio email!
+      // OPTIONAL: Paste a Formspree / newsletter endpoint URL here later if you want.
+      // Leave empty "" to collect signups via your studio email.
       newsletterFormEndpoint: ""
     };
 
@@ -723,8 +890,6 @@
     // 2. YOUR DEV VLOGS & BLOG POSTS
     //    To add a new post: copy ONE { ... }, block, paste it at the TOP of
     //    this list, and change the title, date, tag, youtubeUrl, and text!
-    //    - Leave youtubeUrl as "" for a written post.
-    //    - Paste any YouTube link in youtubeUrl to embed a video player!
     // =========================================================================
     const DEV_VLOGS = [
       {
@@ -732,7 +897,7 @@
         date: "2026",
         tag: "Bounce Buddies",
         title: "Polishing Touch Controls, Endless Fireworks & Cloud Save",
-        youtubeUrl: "", // Example: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        youtubeUrl: "", // Paste any YouTube URL here to embed a video!
         paragraphs: [
           "Closed testing feedback has been awesome! In our latest build, we widened the left/right touch hit zones so sliding your thumb feels super responsive, fixed Endless supply boxes so they land right on platforms, and added full firework celebrations every 1,000m.",
           "We also added auto-pause when switching apps, subtle haptic feedback, and one-tap in-app account & cloud data deletion. Next stop: public launch on Google Play!"
@@ -768,7 +933,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Render dev vlogs / posts
     const blogList = document.getElementById("blog-list");
     blogList.innerHTML = DEV_VLOGS.map((post) => {
       const embedUrl = getYouTubeEmbedUrl(post.youtubeUrl);
@@ -793,7 +957,6 @@
       `;
     }).join("");
 
-    // Closed Testing Signup Button & Drawer
     const testDrawer = document.getElementById("closed-test-drawer");
     const toggleTestBtn = document.getElementById("toggle-test-signup");
     const heroTestBtn = document.getElementById("hero-test-btn");
@@ -808,7 +971,7 @@
       }
       testDrawer.classList.add("open");
       testDrawer.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => testerEmailInput.focus(), 250);
+      setTimeout(() => testerEmailInput.focus(), 300);
     }
 
     toggleTestBtn.addEventListener("click", () => {
@@ -837,10 +1000,9 @@
       );
       window.location.href = `mailto:${SITE_CONFIG.studioEmail}?subject=${subject}&body=${body}`;
       closedTestFeedback.innerHTML =
-        `Opening your email app to send your request! If it didn't open, email <strong>${escapeHtml(email)}</strong> to <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
+        `Opening your email app! If it didn't open, send <strong>${escapeHtml(email)}</strong> to <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
     });
 
-    // Newsletter Subscribe Form
     const newsletterForm = document.getElementById("newsletter-form");
     const newsletterEmailInput = document.getElementById("newsletter-email");
     const newsletterFeedback = document.getElementById("newsletter-feedback");
@@ -864,7 +1026,7 @@
             return;
           }
         } catch (err) {
-          // Fall back to mailto below if endpoint fails
+          // Fall back to mailto below
         }
       }
 
