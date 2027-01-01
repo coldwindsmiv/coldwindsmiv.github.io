@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ColdWindsMIV — Indie Arcade Studio &amp; Bounce Buddies</title>
+  <meta name="description" content="Official home of ColdWindsMIV — creators of Bounce Buddies. Game updates, dev blogs, and player support." />
+  <style>
+    :root {
+      --bg: #080513;
+      --bg-card: #120c26;
+      --bg-card-hover: #181033;
+      --border: #2a1f52;
+      --text: #f0ebff;
+      --muted: #a69cc9;
+      --cyan: #00f5d4;
+      --pink: #ff2e97;
+      --gold: #ffe600;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.12), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(255, 46, 151, 0.13), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 5, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, var(--cyan), #7c5cff 52%, var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #00b8ff);
+      color: #06131c;
+      box-shadow: 0 8px 24px rgba(0, 245, 212, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+    }
+
+    .hero-emblem {
+      display: flex;
+      justify-content: center;
+    }
+
+    .emblem-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 30% 25%, #231454, #0d0721 75%);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 245, 212, 0.12);
+      display: grid;
+      place-items: center;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Game Showcase Card */
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
+    }
+
+    .game-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .game-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 230, 0, 0.1);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .game-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .feature strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .feature span {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Dev Blog */
+    .blog-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .post {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .post:hover {
+      border-color: rgba(0, 245, 212, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .post-tag {
+      color: var(--pink);
+    }
+
+    .post h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .post p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .post p + p {
+      margin-top: 10px;
+    }
+
+    /* Support & Footer */
+    .support-box {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.08), rgba(255, 46, 151, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .support-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .support-box p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 46px 0 32px;
+      }
+      .hero-emblem {
+        order: -1;
+      }
+      .emblem-frame {
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        COLDWINDSMIV
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a href="#devblog">Dev Blog</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Indie Mobile Game Studio</div>
+        <h1>Fast, neon-charged <span class="gradient-text">arcade games</span> built for fun.</h1>
+        <p>Welcome to ColdWindsMIV. We craft snappy, skill-driven mobile arcade experiences — starting with our neon cyber-platformer, <strong>Bounce Buddies</strong>.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">Explore Bounce Buddies</a>
+          <a class="btn btn-secondary" href="#devblog">Read Dev Blog</a>
+        </div>
+      </div>
+
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="emblem-frame">
+          <svg width="132" height="132" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="buddyGrad" x1="20" y1="16" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00F5D4" />
+                <stop offset="0.55" stop-color="#5B4BFF" />
+                <stop offset="1" stop-color="#FF2E97" />
+              </linearGradient>
+            </defs>
+            <circle cx="66" cy="68" r="44" fill="url(#buddyGrad)" />
+            <circle cx="66" cy="68" r="44" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3" />
+            <!-- Visor shades -->
+            <rect x="38" y="49" width="24" height="14" rx="5" fill="#080513" />
+            <rect x="70" y="49" width="24" height="14" rx="5" fill="#080513" />
+            <rect x="61" y="53" width="10" height="5" fill="#080513" />
+            <rect x="43" y="53" width="9" height="4" rx="2" fill="#00F5D4" />
+            <rect x="75" y="53" width="9" height="4" rx="2" fill="#00F5D4" />
+            <!-- Smile -->
+            <path d="M51 79C55 86 77 86 81 79" stroke="#080513" stroke-width="5" stroke-linecap="round" />
+            <!-- Sparkles -->
+            <circle cx="22" cy="30" r="4" fill="#FFE600" />
+            <circle cx="111" cy="28" r="3" fill="#00F5D4" />
+            <circle cx="108" cy="105" r="4" fill="#FF2E97" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games">
+      <div class="section-head">
+        <h2>Our Games</h2>
+        <span class="section-sub">Android · Google Play</span>
+      </div>
+
+      <div class="game-card">
+        <div class="game-top">
+          <div class="game-title">Bounce Buddies</div>
+          <span class="status">Closed Testing · Coming Soon</span>
+        </div>
+        <p>
+          Leap across neon cyber-sectors, dodge moving hazards, smash through bosses, and climb as high as you can in Endless Mode. Unlock custom Buddy skins, glowing trails, ship upgrades, daily quests, and badges.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <strong>6 Cyber Sectors</strong>
+            <span>Hand-crafted stages with escalating hazards &amp; boss fights.</span>
+          </div>
+          <div class="feature">
+            <strong>Endless Vertical Climb</strong>
+            <span>Infinite altitude run with supply drops &amp; 1,000m milestones.</span>
+          </div>
+          <div class="feature">
+            <strong>Skins, Trails &amp; Upgrades</strong>
+            <span>Spend Coins &amp; RAM to customize your Buddy and power-ups.</span>
+          </div>
+          <div class="feature">
+            <strong>Daily Quests &amp; Cloud Save</strong>
+            <span>Fresh daily missions plus optional cross-device Google sync.</span>
+          </div>
+        </div>
+
+        <div class="legal-links">
+          <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/privacy-policy.html">Privacy Policy</a>
+          <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/terms.html">Terms &amp; Conditions</a>
+          <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/delete-account.html">Delete Account &amp; Data</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dev Blog Section -->
+    <section id="devblog">
+      <div class="section-head">
+        <h2>Dev Blog</h2>
+        <span class="section-sub">Updates, patch notes &amp; behind the scenes</span>
+      </div>
+
+      <div class="blog-list">
+        <!--
+          =============================================================
+          HOW TO ADD A NEW DEV BLOG POST:
+          Copy the <article class="post"> ... </article> block below,
+          paste it right above the first post, and change the date,
+          tag, title, and paragraphs!
+          =============================================================
+        -->
+
+        <article class="post">
+          <div class="post-meta">
+            <span>Devlog #2</span>
+            <span>&middot;</span>
+            <span class="post-tag">Bounce Buddies</span>
+          </div>
+          <h3>Polishing Touch Controls, Endless Fireworks &amp; Cloud Save</h3>
+          <p>
+            Closed testing feedback has been awesome! In our latest build, we widened the left/right touch hit zones so sliding your thumb feels super responsive, fixed Endless supply boxes so they land right on platforms, and added full firework celebrations every 1,000m.
+          </p>
+          <p>
+            We also added auto-pause when switching apps, subtle haptic feedback, and one-tap in-app account &amp; cloud data deletion. Next stop: public launch on Google Play!
+          </p>
+        </article>
+
+        <article class="post">
+          <div class="post-meta">
+            <span>Devlog #1</span>
+            <span>&middot;</span>
+            <span class="post-tag">Announcement</span>
+          </div>
+          <h3>Welcome to ColdWindsMIV — Bounce Buddies Enters Closed Testing</h3>
+          <p>
+            After months of tuning jump physics, building 6 neon sectors, and adding Endless vertical mode, Bounce Buddies is officially in Android Closed Testing on Google Play.
+          </p>
+          <p>
+            Check back here for upcoming patch notes, new skin drops, balance tweaks, and future ColdWindsMIV game announcements.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support">
+      <div class="support-box">
+        <div>
+          <h3>Feedback, Bug Reports &amp; Support</h3>
+          <p>Found a bug, have an idea for a new Buddy skin, or need help with your save? Drop us an email anytime.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:coldwindsmiv@gmail.com">coldwindsmiv@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>&copy; ColdWindsMIV. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/privacy-policy.html">Privacy Policy</a>
+      <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/terms.html">Terms</a>
+      <a href="https://coldwindsmiv.github.io/bounce-buddies-legal/delete-account.html">Account Deletion</a>
+    </div>
+  </footer>
+</body>
+</html>
