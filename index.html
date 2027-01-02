@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FB2DZ6J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#080513" />
@@ -847,6 +854,7 @@
         <h3>Get Notified About New Dev Vlogs</h3>
         <p>Subscribe to get an email whenever we post a new dev vlog, major Bounce Buddies update, or release date news. No spam.</p>
         <form class="inline-form" id="newsletter-form">
+          <input type="hidden" name="embed" value="1" />
           <input
             type="checkbox"
             name="botcheck"
@@ -858,6 +866,7 @@
           />
           <input
             type="email"
+            name="email"
             class="input"
             id="newsletter-email"
             placeholder="you@example.com"
@@ -911,11 +920,17 @@
       // Leave empty "" to fall back to opening the visitor's email app.
       web3formsAccessKey: "000a06ee-ac95-4aad-9913-e33ef3248026",
 
+      // FREE 1-CLICK DEVLOG EMAIL BLASTS (Buttondown — free up to 100 subscribers!)
+      // 1) Sign up free at https://buttondown.com and pick a username (e.g. "coldwindsmiv")
+      // 2) Paste your username below so newsletter signups join your Buttondown list automatically!
+      // Leave empty "" to keep routing newsletter signups to Web3Forms in the meantime.
+      buttondownUsername: "",
+
       // OPTIONAL: Paste a Google Form / Google Group link for closed testers here.
       // Leave empty "" to use the built-in signup right on this page.
       closedTestingFormUrl: "",
 
-      // OPTIONAL: Custom newsletter endpoint (e.g. Formspree) if you prefer not to use Web3Forms.
+      // OPTIONAL: Custom newsletter endpoint (e.g. Formspree) if you prefer not to use Buttondown/Web3Forms.
       newsletterFormEndpoint: ""
     };
 
@@ -1134,12 +1149,42 @@
     const newsletterBotcheck = document.getElementById("newsletter-botcheck");
     const newsletterFeedback = document.getElementById("newsletter-feedback");
 
+    const buttondownUser = (SITE_CONFIG.buttondownUsername || "")
+      .trim()
+      .replace(/^https?:\/\/(www\.)?buttondown\.(com|email)\//i, "")
+      .replace(/^@/, "")
+      .replace(/[^a-z0-9_-]/gi, "");
+
+    if (buttondownUser) {
+      newsletterForm.action = `https://buttondown.com/api/emails/embed-subscribe/${encodeURIComponent(buttondownUser)}`;
+      newsletterForm.method = "post";
+      newsletterForm.target = "_blank";
+    }
+
     newsletterForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
       const email = newsletterEmailInput.value.trim();
-      if (!email) return;
+      if (!email) {
+        e.preventDefault();
+        return;
+      }
 
       newsletterFeedback.classList.remove("is-error");
+
+      // Native Buttondown POST (avoids CORS & supports Buttondown's built-in confirmation/spam check)
+      if (buttondownUser) {
+        if (newsletterBotcheck.checked) {
+          e.preventDefault();
+          return;
+        }
+        newsletterFeedback.textContent =
+          "Almost done! Confirm your subscription in the Buttondown tab that just opened.";
+        setTimeout(() => {
+          newsletterEmailInput.value = "";
+        }, 120);
+        return;
+      }
+
+      e.preventDefault();
 
       if ((SITE_CONFIG.web3formsAccessKey || "").trim()) {
         const prevLabel = newsletterSubmit.textContent;
