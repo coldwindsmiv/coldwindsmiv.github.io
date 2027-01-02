@@ -193,6 +193,7 @@
 
     .btn:active { transform: scale(0.98); }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--cyan), #00b8ff);
@@ -413,6 +414,10 @@
       font-size: 0.86rem;
       color: var(--cyan);
       overflow-wrap: anywhere;
+    }
+
+    .form-feedback.is-error {
+      color: #ff7b9c;
     }
 
     .form-feedback:empty {
@@ -782,15 +787,24 @@
           <div class="signup-drawer" id="closed-test-drawer">
             <form class="inline-form" id="closed-test-form">
               <input
+                type="checkbox"
+                name="botcheck"
+                id="closed-test-botcheck"
+                style="display: none;"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+              />
+              <input
                 type="email"
                 class="input"
                 id="tester-email"
                 placeholder="Your Google Play Gmail..."
                 required
               />
-              <button type="submit" class="btn btn-gold">Request Invite</button>
+              <button type="submit" class="btn btn-gold" id="closed-test-submit">Request Invite</button>
             </form>
-            <div class="form-feedback" id="closed-test-feedback"></div>
+            <div class="form-feedback" id="closed-test-feedback" role="status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -834,15 +848,24 @@
         <p>Subscribe to get an email whenever we post a new dev vlog, major Bounce Buddies update, or release date news. No spam.</p>
         <form class="inline-form" id="newsletter-form">
           <input
+            type="checkbox"
+            name="botcheck"
+            id="newsletter-botcheck"
+            style="display: none;"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+          <input
             type="email"
             class="input"
             id="newsletter-email"
             placeholder="you@example.com"
             required
           />
-          <button type="submit" class="btn btn-pink">Subscribe to Newsletter</button>
+          <button type="submit" class="btn btn-pink" id="newsletter-submit">Subscribe to Newsletter</button>
         </form>
-        <div class="form-feedback" id="newsletter-feedback"></div>
+        <div class="form-feedback" id="newsletter-feedback" role="status" aria-live="polite"></div>
       </div>
 
       <!-- Posts are automatically rendered here from DEV_VLOGS below -->
@@ -877,12 +900,22 @@
     const SITE_CONFIG = {
       studioEmail: "coldwindsmiv@gmail.com",
 
+      // FREE TRAFFIC ANALYTICS (GoatCounter — ~3KB, no cookie banner needed!)
+      // 1) Sign up free at https://www.goatcounter.com
+      // 2) Paste your site code below (e.g. "coldwindsmiv" for coldwindsmiv.goatcounter.com)
+      goatCounterCode: "coldwindsmiv",
+
+      // FREE ZERO-EMAIL-APP SIGNUPS (Web3Forms — 250 free signups/month!)
+      // 1) Go to https://web3forms.com -> enter coldwindsmiv@gmail.com -> Create Access Key
+      // 2) Paste your Access Key below so Closed Testing & Newsletter submit right on this page!
+      // Leave empty "" to fall back to opening the visitor's email app.
+      web3formsAccessKey: "000a06ee-ac95-4aad-9913-e33ef3248026",
+
       // OPTIONAL: Paste a Google Form / Google Group link for closed testers here.
-      // Leave empty "" to use the built-in email signup right on this page.
+      // Leave empty "" to use the built-in signup right on this page.
       closedTestingFormUrl: "",
 
-      // OPTIONAL: Paste a Formspree / newsletter endpoint URL here later if you want.
-      // Leave empty "" to collect signups via your studio email.
+      // OPTIONAL: Custom newsletter endpoint (e.g. Formspree) if you prefer not to use Web3Forms.
       newsletterFormEndpoint: ""
     };
 
@@ -893,11 +926,23 @@
     // =========================================================================
     const DEV_VLOGS = [
       {
+        label: "Devlog #3",
+        date: "2026",
+        tag: "Endless Update",
+        title: "We Added Jetpacks, Slow-Mo, and Accidentally Broke the Economy",
+        youtubeUrl: "", // Paste any YouTube URL here to embed a video!
+        paragraphs: [
+          "We wanted Endless Mode to feel even punchier, so we strapped a Jetpack Surge onto your Buddy and added Chrono Pulse to bend time whenever the plasma starts breathing down your neck. Honestly? Blasting past twenty platforms on a neon jetpack feels ridiculously good, and we are keeping every single second of it.",
+          "The funny part: we also rolled out Climb Streaks and Fever Overdrive, and after one evening of playtesting we realized we had basically invented an infinite coin-printing glitch. Once Overdrive kicked in, it was way too easy to stay in it for the entire climb and waltz back to the shop like a neon billionaire.",
+          "So we dialed it back into an actual skill rush: streaks now tick on a tight 1.5-second window that gets even spicier as your multiplier rises (capped at 3x), and chaining 25 platforms unleashes a 7-second timed Fever Overdrive burst before resetting your streak. We also swapped the clunky top streak bar for a compact corner ring gauge so you can actually see the next platform you are about to miss."
+        ]
+      },
+      {
         label: "Devlog #2",
         date: "2026",
         tag: "Bounce Buddies",
         title: "Polishing Touch Controls, Endless Fireworks & Cloud Save",
-        youtubeUrl: "", // Paste any YouTube URL here to embed a video!
+        youtubeUrl: "",
         paragraphs: [
           "Closed testing feedback has been awesome! In our latest build, we widened the left/right touch hit zones so sliding your thumb feels super responsive, fixed Endless supply boxes so they land right on platforms, and added full firework celebrations every 1,000m.",
           "We also added auto-pause when switching apps, subtle haptic feedback, and one-tap in-app account & cloud data deletion. Next stop: public launch on Google Play!"
@@ -919,6 +964,24 @@
     // =========================================================================
     // (No need to edit below this line)
     // =========================================================================
+
+    // Lightweight, cookieless GoatCounter analytics loader
+    (function initGoatCounter() {
+      if (document.querySelector('script[data-goatcounter]')) return;
+      const raw = (SITE_CONFIG.goatCounterCode || "").trim();
+      if (!raw) return;
+      const code = raw
+        .replace(/^https?:\/\//i, "")
+        .replace(/\.goatcounter\.com.*$/i, "")
+        .replace(/[^a-z0-9-]/gi, "");
+      if (!code) return;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      s.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+      document.head.appendChild(s);
+    })();
+
     function getYouTubeEmbedUrl(url) {
       if (!url) return "";
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -931,6 +994,30 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    async function submitToWeb3Forms({ email, signupType, subject, message, botChecked }) {
+      if (botChecked) return { ok: true };
+      const accessKey = (SITE_CONFIG.web3formsAccessKey || "").trim();
+      if (!accessKey) return { ok: false, unconfigured: true };
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject,
+          from_name: "ColdWindsMIV Website",
+          email,
+          signup_type: signupType,
+          message,
+          botcheck: false
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok && data.success !== false, message: data.message || "" };
     }
 
     const blogList = document.getElementById("blog-list");
@@ -962,6 +1049,8 @@
     const heroTestBtn = document.getElementById("hero-test-btn");
     const testerEmailInput = document.getElementById("tester-email");
     const closedTestForm = document.getElementById("closed-test-form");
+    const closedTestSubmit = document.getElementById("closed-test-submit");
+    const closedTestBotcheck = document.getElementById("closed-test-botcheck");
     const closedTestFeedback = document.getElementById("closed-test-feedback");
 
     function openClosedTesting() {
@@ -987,10 +1076,46 @@
 
     heroTestBtn.addEventListener("click", openClosedTesting);
 
-    closedTestForm.addEventListener("submit", (e) => {
+    closedTestForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = testerEmailInput.value.trim();
       if (!email) return;
+
+      closedTestFeedback.classList.remove("is-error");
+
+      if ((SITE_CONFIG.web3formsAccessKey || "").trim()) {
+        const prevLabel = closedTestSubmit.textContent;
+        closedTestSubmit.disabled = true;
+        closedTestSubmit.textContent = "Sending...";
+        closedTestFeedback.textContent = "Requesting your Closed Testing spot...";
+        try {
+          const result = await submitToWeb3Forms({
+            email,
+            signupType: "Android Closed Testing",
+            subject: "Bounce Buddies — Closed Testing Signup",
+            message: `New Google Play Closed Testing request from: ${email}`,
+            botChecked: !!closedTestBotcheck.checked
+          });
+          if (result.ok) {
+            testerEmailInput.value = "";
+            closedTestFeedback.innerHTML =
+              `You're on the list! We'll add <strong>${escapeHtml(email)}</strong> to Google Play Closed Testing soon.`;
+            return;
+          }
+          closedTestFeedback.classList.add("is-error");
+          closedTestFeedback.innerHTML =
+            `Couldn't submit right now. Please try again or email <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
+          return;
+        } catch (err) {
+          closedTestFeedback.classList.add("is-error");
+          closedTestFeedback.innerHTML =
+            `Connection hiccup — please try again or email <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
+          return;
+        } finally {
+          closedTestSubmit.disabled = false;
+          closedTestSubmit.textContent = prevLabel;
+        }
+      }
 
       const subject = encodeURIComponent("Bounce Buddies — Closed Testing Signup");
       const body = encodeURIComponent(
@@ -1005,6 +1130,8 @@
 
     const newsletterForm = document.getElementById("newsletter-form");
     const newsletterEmailInput = document.getElementById("newsletter-email");
+    const newsletterSubmit = document.getElementById("newsletter-submit");
+    const newsletterBotcheck = document.getElementById("newsletter-botcheck");
     const newsletterFeedback = document.getElementById("newsletter-feedback");
 
     newsletterForm.addEventListener("submit", async (e) => {
@@ -1012,7 +1139,46 @@
       const email = newsletterEmailInput.value.trim();
       if (!email) return;
 
+      newsletterFeedback.classList.remove("is-error");
+
+      if ((SITE_CONFIG.web3formsAccessKey || "").trim()) {
+        const prevLabel = newsletterSubmit.textContent;
+        newsletterSubmit.disabled = true;
+        newsletterSubmit.textContent = "Subscribing...";
+        newsletterFeedback.textContent = "Adding you to the dev vlog list...";
+        try {
+          const result = await submitToWeb3Forms({
+            email,
+            signupType: "Dev Vlogs Newsletter",
+            subject: "ColdWindsMIV — New Newsletter Subscriber",
+            message: `New dev vlog & Bounce Buddies update subscriber: ${email}`,
+            botChecked: !!newsletterBotcheck.checked
+          });
+          if (result.ok) {
+            newsletterEmailInput.value = "";
+            newsletterFeedback.textContent =
+              "You're subscribed! We'll email you when new dev vlogs or Bounce Buddies updates drop.";
+            return;
+          }
+          newsletterFeedback.classList.add("is-error");
+          newsletterFeedback.innerHTML =
+            `Couldn't subscribe right now. Please try again or email <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
+          return;
+        } catch (err) {
+          newsletterFeedback.classList.add("is-error");
+          newsletterFeedback.innerHTML =
+            `Connection hiccup — please try again or email <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
+          return;
+        } finally {
+          newsletterSubmit.disabled = false;
+          newsletterSubmit.textContent = prevLabel;
+        }
+      }
+
       if (SITE_CONFIG.newsletterFormEndpoint) {
+        const prevLabel = newsletterSubmit.textContent;
+        newsletterSubmit.disabled = true;
+        newsletterSubmit.textContent = "Subscribing...";
         newsletterFeedback.textContent = "Subscribing...";
         try {
           const res = await fetch(SITE_CONFIG.newsletterFormEndpoint, {
@@ -1027,6 +1193,9 @@
           }
         } catch (err) {
           // Fall back to mailto below
+        } finally {
+          newsletterSubmit.disabled = false;
+          newsletterSubmit.textContent = prevLabel;
         }
       }
 
@@ -1041,5 +1210,6 @@
         `Opening your email app to confirm! Or email <strong>"Subscribe"</strong> directly to <a href="mailto:${SITE_CONFIG.studioEmail}">${SITE_CONFIG.studioEmail}</a>.`;
     });
   </script>
+  <script data-goatcounter="https://coldwindsmiv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
